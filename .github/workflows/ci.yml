@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versões
+        run: |
+          rustc --version
+          cargo --version
+      - name: Testes
+        run: cargo test
+      - name: Compilar release e conferir o gráfico byte a byte
+        run: |
+          cargo build --release
+          chmod +x bin/ara730
+          ./bin/ara730 --version
+          ./bin/ara730 demo
+          ./bin/ara730 plano exemplo/plano.txt
+          ./bin/ara730 simular exemplo/plano.txt
+          ./bin/ara730 grafico /tmp/grafico-730.svg
+          diff assets/grafico.svg /tmp/grafico-730.svg
