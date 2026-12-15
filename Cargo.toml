@@ -1,0 +1,18 @@
+[package]
+name = "ara730"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 730 Chaos Testing — plano de chaos com travas de segurança e simulação determinística local, sem rede e sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara730"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara730"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
