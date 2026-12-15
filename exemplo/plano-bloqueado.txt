@@ -1,0 +1,8 @@
+# Exemplo que as travas de segurança BLOQUEIAM: sem rollback e raio > 50%.
+alvo = checkout (produção)
+hipotese = o checkout aguenta metade do tráfego com erro
+slo_disponibilidade = 99.9
+janela_min = 30
+requisicoes_por_min = 900
+seed = 13
+falha = erro; probabilidade=0.80; duracao_min=20; inicio_min=0; raio_pct=70; intensidade=50

@@ -1,0 +1,17 @@
+# ARA 730 · Chaos Testing — plano de exemplo (simulação local)
+# Formato: chave = valor; falha = tipo; probabilidade=..; duracao_min=..;
+#          inicio_min=..; raio_pct=..; intensidade=..
+# Tipos de falha: latencia, erro, queda, cpu, perda.
+alvo = api-pedidos (3 réplicas atrás do balanceador)
+hipotese = com uma réplica fora e latência injetada, o p95 fica abaixo de 400 ms e a disponibilidade acima do SLO
+slo_disponibilidade = 99.5
+janela_min = 60
+requisicoes_por_min = 600
+latencia_base_ms = 120
+limiar_p95_ms = 400
+limiar_erro_pct = 2.0
+seed = 730
+rollback = desligar a flag chaos-api-pedidos, drenar a réplica afetada e confirmar p95 de volta ao normal em 5 min
+falha = latencia; probabilidade=0.30; duracao_min=10; inicio_min=5; raio_pct=20; intensidade=250
+falha = erro; probabilidade=0.20; duracao_min=8; inicio_min=20; raio_pct=25; intensidade=25
+falha = queda; probabilidade=0.40; duracao_min=5; inicio_min=35; raio_pct=33; intensidade=12
